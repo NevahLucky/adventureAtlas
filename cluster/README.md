@@ -247,3 +247,24 @@ Not verified, because it needs the cluster and your allocation:
 - throughput and rate limits of the RCD service at 24 concurrent tasks
 
 Run the probe, then run one county by hand, then submit twenty tasks, not four hundred.
+
+## 5. Running it without the cluster
+
+The worker does not care who serves the model. Point it at the laptop and it runs today, free,
+with no account:
+
+    ollama pull qwen3.5:9b
+    ATLAS_EXTRA_RULES='Write every qualifying place as its own entry. Do not summarize.' \
+    python3 cluster/atlas_research.py --packet data/evidence/sc-fairfield.json --mode discover \
+      --out data/regions --base-url http://127.0.0.1:11434/v1 --model qwen3.5:9b \
+      --num-ctx 16384 --max-tokens 3000
+
+Local runs use Ollama's own endpoint, which is the only one that honours `--num-ctx`,
+`format: json` and `think: false`. Without `--num-ctx` Ollama may spill the model to CPU at a
+65k default window and a single county can take minutes instead of seconds. Measured on an
+8 GB laptop 4060: 19 s per county, of which 3 s is the 9B reading a 5k-token packet and the
+rest is writing. That is 16 hours for all 3,143 counties on one stream.
+
+A 9B is not as good as a hosted 70B. It found one place in Fairfield where a person reading the
+same packet finds ten, and it takes the empty answer when a recheck offers one, so use it for
+the review pass or as a fallback rather than as the quality bar.

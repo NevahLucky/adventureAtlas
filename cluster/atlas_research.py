@@ -73,15 +73,17 @@ Hard rules:
 
 Return JSON only, no commentary, no code fence: {"entries": [ ... ]}"""
 
-ENTRY_SHAPE = """Each entry: {
+ENTRY_SHAPE = ("""Each entry: {
  "name": str, "city": str, "county": str, "state": str,
- "cats": [str, ...], "cost": str ("$30-$60"), "cost_num": number (midpoint per person USD),
+ "cats": [str, ...] from this exact list, and nothing else: {cats}. Use the closest fit; if
+        nothing fits, the entry is probably not an adventure. Multiple allowed.
+ "cost": str ("$30-$60"), "cost_num": number (midpoint per person USD),
  "dur": str ("Full day"), "dur_h": number, "dates": str, "start": str,
  "company": str, "party": str, "customer": str,
  "unique": str, "buzz": str,
  "watch": str|null, "cost_note": str|null, "deals": str|null,
  "sources": [url, ...], "rating": int
-}"""
+}""").replace("{cats}", ", ".join(sorted(CATS)))
 
 REALITY_SYSTEM = """You are the second-pass editor for Waypoint. The discovery pass already
 wrote these entries. Your job is what happens when someone actually goes.
@@ -114,15 +116,48 @@ def post_json(url: str, payload: dict, key: str, timeout: int = 180) -> dict:
         return json.loads(r.read())
 
 
-def chat(base: str, key: str, model: str, system: str, user: str, temperature: float) -> str:
+def post_ollama(base: str, body: dict, timeout: int = 600) -> dict:
+    """Ollama's native endpoint, which is the only one that honours num_ctx, format and think."""
+    req = urllib.request.Request(
+        base.rstrip("/").replace("/v1", "") + "/api/chat",
+        data=json.dumps(body).encode(),
+        headers={"Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read())
+
+
+def chat(base: str, key: str, model: str, system: str, user: str, temperature: float,
+         num_ctx: int = 0, max_tokens: int = 0) -> str:
+    # ATLAS_EXTRA_RULES lets a weaker backend be steered without editing this file, e.g. when a
+    # small local model answers with a summary instead of a list of entries.
+    extra = os.environ.get("ATLAS_EXTRA_RULES", "").strip()
+    if extra:
+        system = system + "\n\n" + extra
+    local = "127.0.0.1" in base or "localhost" in base
     body = {
         "model": model,
         "temperature": temperature,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
     }
+    if max_tokens:
+        body["max_tokens"] = max_tokens
+    if num_ctx:
+        body["options"] = {"num_ctx": num_ctx}
+    if local:
+        # A small local model will wrap JSON in prose or spend the budget thinking unless both
+        # of these are set, and Ollama only reads them on its own endpoint.
+        body["stream"] = False
+        body["format"] = "json"
+        body["think"] = False
+        body["options"] = {"num_ctx": num_ctx or 16384}
+        body["options"]["num_predict"] = max_tokens or 3000
     last = None
     for attempt in range(4):
         try:
+            if local:
+                out = post_ollama(base, body)
+                return out["message"]["content"]
             out = post_json(base, body, key)
             return out["choices"][0]["message"]["content"]
         except (urllib.error.HTTPError, urllib.error.URLError, KeyError, TimeoutError) as e:
@@ -228,6 +263,11 @@ def main() -> int:
     ap.add_argument("--packet", required=True, help="evidence packet JSON")
     ap.add_argument("--out", default="data/regions", help="directory for discovery output")
     ap.add_argument("--mode", choices=("discover", "recheck", "reality"), default="discover")
+    # Local servers need the context window stated or Ollama spills the model to CPU at its
+    # default 4096/65536 and a request can run for minutes. Hosted providers reject nothing here
+    # because both keys are omitted unless asked for.
+    ap.add_argument("--num-ctx", type=int, default=0, help="context window for local servers (e.g. 16384)")
+    ap.add_argument("--max-tokens", type=int, default=0, help="cap on the reply, 0 = provider default")
     ap.add_argument("--base-url", default=os.environ.get("ATLAS_API_BASE", "https://llm.rcd.clemson.edu/v1"))
     ap.add_argument("--model", default=os.environ.get("ATLAS_MODEL", "gemma-4-31b"))
     ap.add_argument("--temperature", type=float, default=0.3)
@@ -269,7 +309,8 @@ def main() -> int:
 
     key = os.environ.get("RCD_LLM_API_KEY", os.environ.get("ATLAS_API_KEY", ""))
     t0 = time.time()
-    raw = chat(a.base_url, key, a.model, system, user, a.temperature)
+    raw = chat(a.base_url, key, a.model, system, user, a.temperature,
+               num_ctx=a.num_ctx, max_tokens=a.max_tokens)
     took = time.time() - t0
     try:
         data = extract_json(raw)
