@@ -143,6 +143,7 @@ def main() -> int:
     if not args.no_merge:
         preflight()
         run([sys.executable, "scripts/merge_regions.py"], "merge_regions.py")
+        run([sys.executable, "scripts/apply_reality.py"], "apply_reality.py")
     after = keyset(DATA)
     new = after - before
     print(f"\n  {len(new)} new entries from {len({s for _, s in new})} state(s)")

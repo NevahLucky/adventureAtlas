@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 .DS_Store
 data/.pipeline.lock
+cluster/logs/
+data/evidence/
+__pycache__/
+data/reality/queue.json

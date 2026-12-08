@@ -42,6 +42,7 @@ all-adventures.csv         flat export of the whole atlas (generated)
 ## Rebuild
 
 ```bash
+python3 scripts/apply_reality.py   # apply review-pass fields from data/reality/patches.json
 python3 build.py
 ```
 
@@ -75,6 +76,10 @@ python3 -m http.server 8000
 | `customer` | Typical customer profile |
 | `unique` | Why it is worth a flight |
 | `buzz` | What reviews and word of mouth actually say |
+| `watch` | What reviews warn about: safety, enforcement, access, the gap between marketing and the visit. Required for anything with a rental, a deposit, an overnight or a safety record; must have `sources` |
+| `cost_note` | What the day really costs beyond the headline: rentals, deposits and how long the hold lasts, parking, fees, required gear |
+| `deals` | Published discounts: resident and military rates, midweek pricing, multi-day and annual passes with the break-even, free days |
+| `sources` | 3–5 URLs the claims came from, primary source first |
 | `rating` | 0–100 editorial enjoyment score (see below) |
 | `drive_min` | Optional: traffic-free driving minutes from Fort Mill, SC, routed via OSM/Valhalla |
 | `drive_min_clemson` | Optional: the same, from Clemson, SC |

@@ -271,7 +271,9 @@ def build_explore(rows: list[dict]) -> str:
         })
 
     keep = ("id", "name", "city", "county", "county_full", "state", "state_abbr", "lat", "lon",
-            "cats", "cost", "cost_num", "dur", "dur_h", "party", "rating")
+            "cats", "cost", "cost_num", "dur", "dur_h", "party", "rating",
+            "unique", "buzz", "watch", "cost_note", "deals", "company", "customer",
+            "dates", "start", "sources")
     slim = []
     for r in rows:
         if r.get("lat") is None:
@@ -291,6 +293,7 @@ def write_csv(rows: list[dict]) -> None:
         ("cats", "Category"), ("cost", "Cost"), ("dur", "Duration"), ("party", "Party Size"),
         ("dates", "Season / Dates"), ("start", "Established"), ("company", "Company / Access"),
         ("customer", "Typical Customer"), ("unique", "Uniqueness"), ("buzz", "Reviews"),
+        ("watch", "Safety notes"), ("cost_note", "All-in cost"), ("deals", "Deals"),
         ("rating", "Overall Rating"), ("drive_min", "Drive from Fort Mill (min)"),
     ]
     with (ROOT / "all-adventures.csv").open("w", newline="", encoding="utf-8") as f:

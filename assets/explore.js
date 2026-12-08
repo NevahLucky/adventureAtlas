@@ -114,6 +114,79 @@
     });
   }
 
+  function srcHost(u) {
+    try {
+      var x = new URL(u, location.href), h = x.hostname.replace(/^www\./, ""),
+          path = x.pathname.replace(/\/$/, "");
+      var full = h + path;
+      return full.length > 38 ? full.slice(0, 37) + "\u2026" : full;
+    }
+    catch (e) { return "source"; }
+  }
+
+  var byId = {};
+  entries.forEach(function (e) { if (e.id) byId[e.id] = e; });
+
+  function detailHTML(e) {
+    var out = "";
+    if (e.unique) out += '<div class="d-why"><h4>Why it is on the list</h4><p>' + esc(e.unique) + "</p></div>";
+    if (e.buzz) out += '<div class="d-buzz"><h4>Word of mouth</h4><p>' + esc(e.buzz) + "</p></div>";
+    if (e.watch) out += '<div class="detail-warn d-warn"><h4>What reviews warn about</h4><p>' + esc(e.watch) + "</p></div>";
+    if (e.cost_note || e.deals) {
+      out += '<div class="detail-money d-money"><h4>What the day actually costs</h4>' +
+        (e.cost_note ? "<p>" + esc(e.cost_note) + "</p>" : "") +
+        (e.deals ? '<p class="deal"><b>Cheaper if</b> ' + esc(e.deals) + "</p>" : "") + "</div>";
+    }
+    out += '<div class="d-practical"><h4>The practical bit</h4><p class="detail-meta">' +
+      "<span><b>Where</b> " + esc(e.city) + ", " + esc(e.county_full || e.county) + ", " + esc(e.st) + "</span>" +
+      (e.company ? "<span><b>Access</b> " + esc(e.company) + "</span>" : "") +
+      "<span><b>Cost</b> " + esc(e.cost) + " per person</span>" +
+      (e.dur ? "<span><b>Time</b> " + esc(e.dur) + "</span>" : "") +
+      (e.party ? "<span><b>Party</b> " + esc(e.party) + "</span>" : "") +
+      (e.dates ? "<span><b>When</b> " + esc(e.dates) + "</span>" : "") +
+      (e.start ? "<span><b>Since</b> " + esc(e.start) + "</span>" : "") +
+      (e.customer ? "<span><b>Usually</b> " + esc(e.customer) + "</span>" : "") +
+      "</p>" +
+      '<p class="detail-more"><a href="states/' + slug(e.state) + '.html#' + esc(e.id) + '">Open the full page &rarr;</a></p></div>';
+    if (e.sources && e.sources.length) {
+      out += '<div class="detail-src"><h4>Sources</h4><p class="detail-meta">' +
+        e.sources.slice(0, 4).map(function (u) {
+          return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(srcHost(u)) + "</a>";
+        }).join("") + "</p></div>";
+    }
+    return '<tr class="detail open" data-detail="' + esc(e.id) + '"><td colspan="8">' +
+      '<div class="detail-inner">' + out + "</div></td></tr>";
+  }
+
+  function closeAll() {
+    tb.querySelectorAll("tr.detail").forEach(function (d) { d.remove(); });
+    tb.querySelectorAll("tr.row.open").forEach(function (r) { r.classList.remove("open"); });
+  }
+
+  function toggle(tr) {
+    var e = byId[tr.dataset.id];
+    if (!e) return;
+    var next = tr.nextElementSibling;
+    var isOpen = next && next.classList.contains("detail");
+    closeAll();
+    if (!isOpen) {
+      tr.insertAdjacentHTML("afterend", detailHTML(e));
+      tr.classList.add("open");
+    }
+  }
+
+  tb.addEventListener("click", function (ev) {
+    if (ev.target.closest("a")) return;
+    var tr = ev.target.closest("tr.row");
+    if (tr) toggle(tr);
+  });
+  tb.addEventListener("keydown", function (ev) {
+    if (ev.key !== "Enter" && ev.key !== " ") return;
+    if (ev.target.closest("a")) return;
+    var tr = ev.target.closest("tr.row");
+    if (tr) { ev.preventDefault(); toggle(tr); }
+  });
+
   function render() {
     var o = origin();
     var limit = totalMinutes();
@@ -147,8 +220,8 @@
     var shown = rows.slice(0, 400);
     tb.innerHTML = shown.map(function (r) {
       var e = r.e;
-      return '<tr class="row">' +
-        '<td class="cell-name"><a href="states/' + slug(e.state) + '.html#' + esc(e.id) + '"><strong>' + esc(e.name) + "</strong></a>" +
+      return '<tr class="row" tabindex="0" data-id="' + esc(e.id) + '">' +
+        '<td class="cell-name"><span class="row-caret" aria-hidden="true">&#9656;</span><a href="states/' + slug(e.state) + '.html#' + esc(e.id) + '"><strong>' + esc(e.name) + "</strong></a>" +
         '<span class="city">' + esc(e.city) + ", " + esc(e.st) + "</span></td>" +
         '<td data-label="Where">' + esc(e.county_full || e.county) + "</td>" +
         '<td data-label="Drive"><b>' + fmtDrive(r.mins) + "</b></td>" +

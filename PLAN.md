@@ -34,9 +34,39 @@ A county page with one entry is a research failure. Go back.
    the oldest restaurant or bakery, a maker or farm that takes visitors, a roadside landmark.
 3. Search local sources, not listicles: county chambers, historical societies, state parks,
    recreation departments, local newspapers, festival pages.
-4. Write five to eight entries for a rural county and ten to twenty for a metro county. No cap.
+4. Keep going until the county is empty, not until a number is reached. The test for done is
+   saturation: every lane in step 2 has been checked, and five searches in a row turn up
+   nothing that is not already on the list or already in the atlas. A rural county with a
+   single diner and a ballfield can saturate at six. A resort county can saturate at ninety.
+   The floors in "Coverage targets" are a minimum for calling a county visited, never a
+   target, never a reason to stop, and never a reason to cut a qualifying entry.
 5. Apply the one visit test to each. If it is only a bench, cut it. If it is a bench with a story
    nobody else has, keep it and rate it in the low 70s.
+
+### Density follows the place, not the population
+
+Population is a scheduling shortcut, not a forecast. It tells a researcher where to look
+first. It says nothing about how much is there.
+
+Florida has a third of Georgia's counties and had a third of its entries, which would only
+be right if Florida had a third of the things worth doing. It does not. A beach strand, a
+theme park corridor, a spring run, a dive bar with a fishing fleet behind it: tourist volume
+is evidence of density, because somebody built all of that for a reason. The same is true in
+reverse: a farm county with no through road may genuinely hold nine things, and that is the
+whole list.
+
+So the researcher's prior is:
+
+- **Resort and tourism corridors run to dozens.** Myrtle Beach, the Wisconsin Dells, the
+  Poconos, Branson, Gatlinburg, Lake George, any beach town with a boardwalk. If a county
+  draws visitors from outside its state, the floor is irrelevant and the audit should be
+  suspicious of anything under fifty.
+- **Metro counties run to dozens** for a different reason: density of people, institutions,
+  subcultures, classes, and the small rooms above the shops.
+- **Rural counties saturate honestly.** Eight good entries and a note that the rest is a
+  Dollar General is a complete county. Do not pad it, and do not apologise for it.
+- **Administrative size is not a proxy for any of this.** County lines are drawn for courts
+  and tax offices.
 
 ### The state sweep
 
@@ -87,6 +117,97 @@ interesting is often local.
    they are genuinely good.
 8. If a place is seasonal or appointment only, say so in the dates field. Never imply year round.
 9. One entry can be a single object if the story is good enough. A bridge, a spring, a grave, a sign.
+10. A floor is permission to keep going, not permission to stop. Meeting the number for a
+    county ends nothing. Saturation ends it, and only saturation.
+
+## The second pass: what it is actually like
+
+The discovery pass answers "what is here". The second pass answers "what happens when I go",
+and it is the difference between a listicle and a guide. Every entry in the atlas is supposed
+to survive both, and right now most have only survived the first.
+
+The second pass reads the reviews. Not the star average, the reviews: the one-star ones first,
+then the four-star ones that mention a catch, then management's replies to both. It reads the
+FAQ, the rules page, the rental page, the ticket page and the coupon pages. It looks for the
+thing a local would tell you in a parking lot.
+
+Four fields carry the result. Two are new, one is repurposed, one is a rule.
+
+**`watch` — what reviews warn about.** Safety, enforcement, access, and the gap between the
+marketing and the visit. Written as a caution, not a verdict: one complaint is an anecdote,
+a pattern of complaints is a finding, and management's reply is evidence either way. Date-stamp
+anything that could change. Name the failure mode, not the vibe. "The last mile is washboard
+gravel, fine in a truck, miserable in a sedan" is useful. "Some reviewers were unhappy" is not.
+
+**`cost_note` — what the day actually costs.** The headline price is the ticket, not the day.
+Add the parking, the rental, the deposit and how long the hold sits on your card, the booking
+fee, the fuel, the required helmet, the $150 late fee, the resort fee, the bag fee. If the entry
+fee and the rental are bought separately, say so in those words, because that is the single most
+common way an atlas price lies. If a family of four spends three times the listed price, the
+listed price is wrong and this field is the correction.
+
+**`deals` — the days and doors that are cheaper.** Residents' rates, military and first responder
+discounts, student nights, off-season pricing, weekday vs weekend rental rates, two-day passes,
+annual passes with the break-even stated, library or reciprocal museum passes, free days, happy
+hours, coupons that only exist on the chamber of commerce site. If the discount is not published
+anywhere, do not invent it; say what is published and leave it.
+
+**`sources` — the URLs the claims came from.** Three to five, primary first: the operator's own
+rules or pricing page, then the review platform, then the local paper. An entry with a warning
+and no source gets the warning deleted, not softened.
+
+### The worked example: Carolina Adventure World
+
+Winnsboro, South Carolina. The discovery pass wrote a good entry: a hundred miles of marked
+ATV and UTV trail across 3,000 acres, mud pits, hill climbs, cabins at the trailhead, thirty
+to sixty dollars, full day, Wednesday to Sunday, party of two to six, rated 86. Everything in
+it is true, and it is still not enough to plan a trip on.
+
+The second pass found:
+
+- The $30 adult park pass is entry only. A rented side-by-side is $550 for a weekday full day
+  and $749 Friday through Sunday, an ATV $350, a dirt bike $225 to $250, and the pass is not
+  included. Two adults in one rented SxS on a Saturday is roughly $830 before fuel.
+- Each rental puts a damage hold on a credit card, $1,500 for an ATV or SxS, no debit cards,
+  five to seven business days to release. Late returns are $150 an hour; a recovery starts at
+  $50 an hour.
+- The park publishes quiet hours of 11pm to 7am in the camping and cabin areas and says
+  violations can mean removal without refund. Google and TripAdvisor reviews describe engines
+  still revving at two and four in the morning on night-ride weekends, riders drinking after
+  dark, and the rule not being enforced consistently. Day riders report no trouble at all,
+  which is the useful detail: the risk is specific to overnight camping near the overflow and
+  RV rows on event weekends, not to the park as a whole.
+- 3.3 of 5 across roughly ninety TripAdvisor reviews, and the distribution is the story: about
+  a quarter of them are one-star, nearly all about the front desk and rental return times,
+  while the five-star reviews are about the trails.
+
+None of that makes the place bad. It makes the entry honest, and it changes the advice: go for
+a weekday day ride, rent instead of bringing a machine only if you are prepared for the hold,
+and if you camp, ask for a site away from the overflow rows and check whether a night ride is
+booked. That is the sentence the atlas exists to deliver.
+
+### How the second pass runs
+
+It is not a rewrite of the discovery rounds and it does not replace them. It runs as its own
+queue over entries that already exist, because the work is different: discovery is a search
+problem, this is a reading problem. `scripts/apply_reality.py` is the write path. Patches live
+in `data/reality/patches.json`, matched on name and state, and the script refuses a patch that
+does not match exactly one entry or that carries a `watch` without a `sources` list.
+
+Order of work: the places people are most likely to actually go first. Every entry rated 85
+and up, then every entry with a rental, a deposit, a boat, a plane or an overnight, then the
+rest. Roughly two hundred entries a state are worth the pass before the long tail is.
+
+The failure modes to watch for, because a model will produce all of them:
+
+- **Summarising the star rating and calling it the review.** The average hides the split. Read
+  the one-stars.
+- **Turning one review into a policy.** "Reviewers say the owner is rude" is a smear. "Three
+  reviews from 2025 describe the same argument at the rental desk over the deposit" is evidence.
+- **Inventing a discount.** If the Wednesday deal is only in a Facebook comment from 2023, it
+  is not a deal, it is a rumour. Cite or omit.
+- **Restating the brochure.** If the second pass produces text that could have been written
+  from the operator's own site, it did not do the job.
 
 ## Diversity lanes
 
@@ -120,10 +241,12 @@ several lanes or a good reason it cannot.
 
 ## Coverage targets
 
-- A county is not done until it clears its floor, and population sets the floor: five entries under
-  50,000 people, eight to 249,999, twelve to 999,999, fifteen at a million and above.
-  `scripts/floors.py` holds the tiers, `data/county-pop.json` holds the Census populations, and
-  `scripts/gaps.py` applies them. Nothing else decides what finished means.
+- A county is not done until it clears its floor. The tiers in `scripts/floors.py` are 8 entries
+  under 50,000 people, 14 to 249,999, 26 to 999,999 and 40 at a million and above.
+  `data/county-pop.json` holds the Census populations and `scripts/gaps.py` applies them.
+  A floor is a minimum for calling a county visited. It is not a target, not a stopping point,
+  and not evidence that a county is complete. Tourism corridors should clear it several times
+  over; see "Density follows the place, not the population".
 - Minimum 30 entries per state. Dense states should reach 50 or more.
 - At least five entries within 30 minutes of every metro area above 250,000 people.
 - Three entries is the alarm, not the target. A county sitting on exactly three was filled to a

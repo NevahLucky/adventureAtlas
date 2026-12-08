@@ -10,6 +10,15 @@
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
   function num(n) { return Number(n).toLocaleString("en-US"); }
+  function srcHost(u) {
+    try {
+      var x = new URL(u, location.href), h = x.hostname.replace(/^www\./, ""),
+          path = x.pathname.replace(/\/$/, "");
+      var full = h + path;
+      return full.length > 38 ? full.slice(0, 37) + "\u2026" : full;
+    }
+    catch (e) { return "source"; }
+  }
   function money(n) { return n === 0 ? "Free" : "$" + num(n); }
 
   /* ---------------------------------------------------------------- INDEX */
@@ -258,8 +267,9 @@
   }
 
   function td(label, inner, cls, key) {
+    var klass = (key ? "c-" + key : "") + (cls ? " " + cls : "");
     return '<td data-label="' + label + '"' + (key ? ' data-k="' + key + '"' : "") +
-      (cls ? ' class="' + cls + '"' : "") + '><div class="cv">' + inner + "</div></td>";
+      (klass ? ' class="' + klass.trim() + '"' : "") + '><div class="cv">' + inner + "</div></td>";
   }
 
   var CLS = {
@@ -316,9 +326,13 @@
 
     html += '<tr class="detail" data-detail="' + esc(r.id) + '"><td colspan="' + (COLS.length + 1) + '">' +
       '<div class="detail-inner">' +
-      "<div><h4>Why it's on the list</h4><p>" + esc(r.unique) + "</p></div>" +
-      "<div><h4>Word of mouth</h4><p>" + esc(r.buzz) + "</p></div>" +
-      '<div><h4>The practical bit</h4><p class="detail-meta">' +
+      "<div class=\"d-why\"><h4>Why it's on the list</h4><p>" + esc(r.unique) + "</p></div>" +
+      "<div class=\"d-buzz\"><h4>Word of mouth</h4><p>" + esc(r.buzz) + "</p></div>" +
+      (r.watch ? '<div class="detail-warn d-warn"><h4>What reviews warn about</h4><p>' + esc(r.watch) + "</p></div>" : "") +
+      (r.cost_note || r.deals ? '<div class="detail-money d-money"><h4>What the day actually costs</h4>' +
+        (r.cost_note ? "<p>" + esc(r.cost_note) + "</p>" : "") +
+        (r.deals ? '<p class="deal"><b>Cheaper if</b> ' + esc(r.deals) + "</p>" : "") + "</div>" : "") +
+      '<div class="d-practical"><h4>The practical bit</h4><p class="detail-meta">' +
       "<span><b>Where</b> " + esc(r.city) + ", " + esc(r.county_full) + "</span>" +
       (r.drive_min != null ? "<span><b>Drive</b> " + esc(fmtDrive(r.drive_min)) + " from " + esc(D.origin || "Fort Mill") + "</span>" : "") +
       "<span><b>Access</b> " + esc(r.company) + "</span>" +
@@ -328,7 +342,12 @@
       "<span><b>When</b> " + esc(r.dates) + "</span>" +
       "<span><b>Since</b> " + esc(r.start) + "</span>" +
       "<span><b>Usually</b> " + esc(r.customer) + "</span>" +
-      "</p></div></div></td></tr>";
+      "</p></div>" +
+      (r.sources && r.sources.length ? '<div class="detail-src"><h4>Sources</h4><p class="detail-meta">' +
+        r.sources.slice(0, 4).map(function (u) {
+          return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(srcHost(u)) + "</a>";
+        }).join("") + "</p></div>" : "") +
+      "</div></td></tr>";
     return html;
   }
 
@@ -438,12 +457,13 @@
   }
 
   function buildHead() {
-    $("#cols").innerHTML = '<col style="width:22px">' + COLS.map(function (c) {
-      return '<col style="width:' + c.w + '">';
+    var total = COLS.reduce(function (n, c) { return n + parseFloat(c.w); }, 0);
+    $("#cols").innerHTML = '<col style="width:2%">' + COLS.map(function (c) {
+      return '<col class="c-' + c.k + '" style="width:' + (parseFloat(c.w) / total * 98).toFixed(2) + '%">';
     }).join("");
     $("#head").innerHTML = '<tr><th data-k="star" title="Your shortlist">&#9733;</th>' +
       COLS.map(function (c) {
-        return '<th data-k="' + c.k + '">' + esc(c.label) + '<span class="arw">\u2195</span></th>';
+        return '<th class="c-' + c.k + '" data-k="' + c.k + '">' + esc(c.label) + '<span class="arw">\u2195</span></th>';
       }).join("") + "</tr>";
     $$("#head th").forEach(function (th) { th.addEventListener("click", onSort); });
   }
@@ -660,14 +680,16 @@
     var head = ["Adventure", "City", "County", "State"].concat(
       REGION ? ["Drive from Fort Mill (min)"] : []).concat(
       ["Category", "Cost", "Duration", "Party Size", "Season / Dates", "Established",
-        "Company / Access", "Typical Customer", "Uniqueness", "Reviews", "Overall Rating", "Shortlist"]);
+        "Company / Access", "Typical Customer", "Uniqueness", "Reviews",
+        "Safety notes", "All-in cost", "Deals", "Sources", "Overall Rating", "Shortlist"]);
     var q = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; };
     var lines = [head.map(q).join(",")];
     list.forEach(function (r) {
       lines.push([r.name, r.city, r.county, r.state].concat(
         REGION ? [r.drive_min == null ? "" : r.drive_min] : []).concat(
         [(r.cats || []).join(" / "), r.cost, r.dur, r.party, r.dates, r.start, r.company,
-          r.customer, r.unique, r.buzz, r.rating, STARS[r.id] ? "yes" : ""]).map(q).join(","));
+          r.customer, r.unique, r.buzz, r.watch, r.cost_note, r.deals,
+          (r.sources || []).join(" "), r.rating, STARS[r.id] ? "yes" : ""]).map(q).join(","));
     });
     var blob = new Blob([lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
     var a = document.createElement("a");

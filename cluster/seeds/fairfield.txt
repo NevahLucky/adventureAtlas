@@ -1,0 +1,8 @@
+# One URL per line. Used to build a packet without a search API key.
+# This is the calibration county: it has one big paid attraction, one county museum,
+# one dirt track and a lot of nothing, which is exactly the mix the atlas has to get right.
+https://carolinaadventureworld.com/ride/passes/
+https://carolinaadventureworld.com/ride/rentals/
+https://carolinaadventureworld.com/rules-regulations/
+https://en.wikipedia.org/wiki/Fairfield_County,_South_Carolina
+https://www.tripadvisor.com/Attraction_Review-g54506-d1054111-Reviews-Carolina_Adventure_World-Winnsboro_South_Carolina.html

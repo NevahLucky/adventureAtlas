@@ -15291,10 +15291,20 @@
   "party": "2–6",
   "customer": "ATV riders, families, groups",
   "unique": "One hundred miles of marked ATV and UTV trails through 3,000 acres of piedmont forest, with mud pits, hill climbs and cabin rentals at the trailhead.",
-  "buzz": "Bring your own machine or rent one; the trails are wide enough for beginners and the mud holes are optional. Dusty in summer, glorious in fall.",
+  "buzz": "3.3 of 5 across roughly 90 TripAdvisor reviews, and the split is the story: about 25 of the first 86 are one-star, nearly all about the front desk, rental return times and being talked down to, while the five-star reviews are about the trails themselves. The park's own replies point at the published quiet-hours rule.",
   "rating": 86,
   "drive_min": 54,
-  "drive_min_clemson": 141
+  "drive_min_clemson": 141,
+  "watch": "The park publishes quiet hours of 11pm–7am for the camping, cabin and RV areas and says violations can mean removal without refund. Reviews on Google (quoted on Wanderlog) and TripAdvisor describe engines still revving at 2–4am on night-ride weekends, riders drinking after dark, and the quiet rule not being enforced consistently. It reads as crowd-dependent, not park-wide: day riders report no trouble, overnight campers near the overflow and RV rows report most of it. If you are camping, ask for a site away from the overflow rows and check whether a night ride or event is booked that weekend. Rental return times are also enforced unevenly depending on who checks you in, and the late fee is $150 an hour.",
+  "cost_note": "The $30 adult park pass is entry only. A rented side-by-side is $550 for a weekday full day and $749 Friday–Sunday, an ATV $350, a dirt bike $225–$250, and none of that includes the pass or the $25 vehicle pass. Each rental also puts a damage hold on a credit card ($1,500 per ATV or SxS, $500 per dirt bike, no debit cards, 5–7 business days to release). Late returns run $150 an hour, and a recovery starts at $50 an hour ($150 with heavy equipment). Two adults sharing one rented SxS on a Saturday is roughly $830 before food and fuel. No refunds for weather on passes, rentals or camping.",
+  "deals": "Two-day passes are $45 and three-day passes $55 per adult against $30 a day, and the $480 annual pass covers admission plus one off-road vehicle for a year and includes night rides, bonfires and events. Group rentals are discounted through the events coordinator. Nothing midweek: the weekday saving is on rentals ($550 vs $749 for the SxS), not on admission.",
+  "sources": [
+   "https://carolinaadventureworld.com/ride/passes/",
+   "https://carolinaadventureworld.com/ride/rentals/",
+   "https://carolinaadventureworld.com/rules-regulations/",
+   "https://www.tripadvisor.com/Attraction_Review-g54506-d1054111-Reviews-Carolina_Adventure_World-Winnsboro_South_Carolina.html",
+   "https://wanderlog.com/drive/between/58970/58258/summerville-to-greenville-drive"
+  ]
  },
  {
   "name": "Gulches Off Road Park",
