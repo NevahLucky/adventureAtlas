@@ -1,0 +1,33 @@
+[
+ {
+  "name": "Ripley's Aquarium of Myrtle Beach",
+  "city": "Myrtle Beach",
+  "county": "Horry",
+  "state": "South Carolina",
+  "cats": [
+   "Animals",
+   "Science"
+  ],
+  "cost": "$43 (Horry County residents $21.50)",
+  "cost_num": 43,
+  "dur": "Half day",
+  "dur_h": 4,
+  "dates": "Daily, 9am-9pm in season; hours change by date, check the day of your visit",
+  "start": "1997",
+  "company": "Ripley Entertainment",
+  "party": "2-6",
+  "customer": "Families with kids, rainy-day crowds, locals who buy at the counter",
+  "unique": "A shark tunnel on a moving walkway, penguins you can book time with, and a ray pool where the fish take food from your hand. It is a theme-park aquarium rather than a study collection, and the tunnel is the part people remember a decade later.",
+  "buzz": "Four of five stars over more than nine thousand reviews, and the praise is specific: visitors report spending four to five hours, and repeat visitors say it is bigger inside than the building suggests. The complaints are about price at the gate and about school-holiday and rainy-day crowding, not about the animals.",
+  "watch": "The published ticket price is the walk-up price, and every discount worth having is counter-only with an ID, so the online price is the ceiling rather than the going rate. Reviews from rainy days and school breaks describe the tunnel and the touch pools as shoulder to shoulder, which matters because the touch pools are where children are least supervised.",
+  "cost_note": "Parking beside the aquarium is free, which is unusual on the Grand Strand. Penguin and behind-the-scenes encounters are sold separately from admission and are the main way a $43 ticket becomes a $100 visit. A hand stamp at the gift shop lets you leave and come back the same day.",
+  "deals": "Horry County residents get 50% off single-attraction tickets with proof of residence, and may bring up to four out-of-town guests at 25% off. Military and first responders get 30% off single-attraction tickets for themselves and up to four guests. Both are counter-only, with ID, never online. No weekday-only rate is published: the residency discount is the one that exists, and it applies every day of the week.",
+  "sources": [
+   "https://www.ripleys.com/attractions/ripleys-aquarium-of-myrtle-beach",
+   "https://www.myrtlebeachonline.com/news/local/article311798932.html",
+   "https://www.wfxb.com/2024/06/07/live-in-horry-county-get-a-discount-at-ripleys-aquarium/",
+   "https://www.tripadvisor.com/Attraction_Review-g54359-d107637-Reviews-Ripley_s_Aquarium_of_Myrtle_Beach-Myrtle_Beach_South_Carolina.html"
+  ],
+  "rating": 80
+ }
+]

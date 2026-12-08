@@ -1,66 +1,66 @@
 {
  "rounds": [
   {
-   "id": "r3-bx",
+   "id": "r4-cn",
    "owner": "huesten",
-   "created": "2026-11-27T10:22:59+00:00",
+   "created": "2026-11-27T11:16:59+00:00",
    "state": "Texas",
    "counties": [
-    "Texas:Bexar"
+    "Texas:Collin"
    ],
-   "file": "data/regions/texas-r3-bx.json"
+   "file": "data/regions/texas-r4-cn.json"
   },
   {
-   "id": "r3-cl",
+   "id": "r4-dn",
    "owner": "huesten",
-   "created": "2026-11-27T10:22:59+00:00",
-   "state": "Nevada",
+   "created": "2026-11-27T11:16:59+00:00",
+   "state": "Texas",
    "counties": [
-    "Nevada:Clark"
+    "Texas:Denton"
    ],
-   "file": "data/regions/nevada-r3-cl.json"
+   "file": "data/regions/texas-r4-dn.json"
   },
   {
-   "id": "r3-mx",
+   "id": "r4-md",
    "owner": "huesten",
-   "created": "2026-11-27T10:23:00+00:00",
-   "state": "Massachusetts",
-   "counties": [
-    "Massachusetts:Middlesex"
-   ],
-   "file": "data/regions/massachusetts-r3-mx.json"
-  },
-  {
-   "id": "r3-al",
-   "owner": "huesten",
-   "created": "2026-11-27T10:23:00+00:00",
-   "state": "California",
-   "counties": [
-    "California:Alameda"
-   ],
-   "file": "data/regions/california-r3-al.json"
-  },
-  {
-   "id": "r3-sa",
-   "owner": "huesten",
-   "created": "2026-11-27T10:23:00+00:00",
-   "state": "California",
-   "counties": [
-    "California:Sacramento"
-   ],
-   "file": "data/regions/california-r3-sa.json"
-  },
-  {
-   "id": "r3-hl",
-   "owner": "huesten",
-   "created": "2026-11-27T10:23:00+00:00",
+   "created": "2026-11-27T11:16:59+00:00",
    "state": "Florida",
    "counties": [
-    "Florida:Hillsborough"
+    "Florida:Miami-Dade"
    ],
-   "file": "data/regions/florida-r3-hl.json"
+   "file": "data/regions/florida-r4-md.json"
+  },
+  {
+   "id": "r4-qn",
+   "owner": "huesten",
+   "created": "2026-11-27T11:16:59+00:00",
+   "state": "New York",
+   "counties": [
+    "New York:Queens"
+   ],
+   "file": "data/regions/new-york-r4-qn.json"
+  },
+  {
+   "id": "r4-ki",
+   "owner": "huesten",
+   "created": "2026-11-27T11:16:59+00:00",
+   "state": "Washington",
+   "counties": [
+    "Washington:King"
+   ],
+   "file": "data/regions/washington-r4-ki.json"
+  },
+  {
+   "id": "r4-wy",
+   "owner": "huesten",
+   "created": "2026-11-27T11:16:59+00:00",
+   "state": "Michigan",
+   "counties": [
+    "Michigan:Wayne"
+   ],
+   "file": "data/regions/michigan-r4-wy.json"
   }
  ],
  "ttl_minutes": 180,
- "updated": "2026-11-27T10:23:00+00:00"
+ "updated": "2026-11-27T11:16:59+00:00"
 }
