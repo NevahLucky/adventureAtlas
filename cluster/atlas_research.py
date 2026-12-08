@@ -227,7 +227,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--packet", required=True, help="evidence packet JSON")
     ap.add_argument("--out", default="data/regions", help="directory for discovery output")
-    ap.add_argument("--mode", choices=("discover", "reality"), default="discover")
+    ap.add_argument("--mode", choices=("discover", "recheck", "reality"), default="discover")
     ap.add_argument("--base-url", default=os.environ.get("ATLAS_API_BASE", "https://llm.rcd.clemson.edu/v1"))
     ap.add_argument("--model", default=os.environ.get("ATLAS_MODEL", "gemma-4-31b"))
     ap.add_argument("--temperature", type=float, default=0.3)
@@ -242,9 +242,18 @@ def main() -> int:
         for i, d in enumerate(docs)
     )
     existing = packet.get("existing") or []
-    if a.mode == "discover":
+    if a.mode in ("discover", "recheck"):
+        names = ", ".join(x["name"] for x in existing) or "nothing"
+        if a.mode == "recheck":
+            task = (f"This county already had a pass and holds {len(existing)} entries. This is the second, "
+                    f"clean sweep. Do not restate them. Your job is to find what the first pass missed: read the "
+                    f"packet for places it never wrote up, then return only those. If the packet genuinely holds "
+                    f"nothing new, return an empty list, which is a valid answer, and do not pad.")
+        else:
+            task = "This is the first pass for this county."
         user = (f"County: {packet['county']}, {packet['state']} (FIPS {packet.get('fips','?')}).\n"
-                f"Already in the atlas here, do not repeat: {', '.join(x['name'] for x in existing) or 'nothing'}\n\n"
+                f"{task}\n"
+                f"Already in the atlas here, do not repeat: {names}\n\n"
                 f"{ENTRY_SHAPE}\n\nPacket:\n{corpus}")
         system = SYSTEM
     else:
@@ -269,10 +278,11 @@ def main() -> int:
         print(raw[:1200], file=sys.stderr)
         return 2
 
-    if a.mode == "discover":
+    if a.mode in ("discover", "recheck"):
         entries, why = validate(data.get("entries") or [], packet)
         slug = re.sub(r"[^a-z0-9]+", "-", f"{packet['state']}-{packet['county']}".lower()).strip("-")
-        out = Path(a.out) / f"{slug}.json"
+        # A recheck must not overwrite the file the first pass was judged on.
+        out = Path(a.out) / (f"{slug}.json" if a.mode == "discover" else f"{slug}-recheck.json")
         out.parent.mkdir(parents=True, exist_ok=True)
         # merge_regions.py eats a bare list, not an object.
         out.write_text(json.dumps(entries, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

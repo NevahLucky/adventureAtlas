@@ -6,3 +6,5 @@ cluster/logs/
 data/evidence/
 __pycache__/
 data/reality/queue.json
+cluster/queue.txt
+cluster/queue_reality.txt

@@ -48,6 +48,13 @@ DISCOVER_QUERIES = [
     '"{county} County" {state} oldest restaurant diner barbecue',
 ]
 
+RECHECK_QUERIES = [
+    '"{county} County" {state} hidden gems locals know about',
+    '"{county} County" {state} things to do with kids rainy day',
+    '"{county} County" {state} farm tour OR workshop OR class booking',
+    '"{county} County" {state} music venue OR theater OR dance hall',
+]
+
 REALITY_QUERIES = [
     '"{county} County" {state} attraction reviews complaints',
     'site:tripadvisor.com "{county} County" {state}',
@@ -140,14 +147,17 @@ def main() -> int:
     ap.add_argument("--state", required=True)
     ap.add_argument("--county", required=True)
     ap.add_argument("--fips", default="")
-    ap.add_argument("--mode", choices=("discover", "reality"), default="discover")
+    ap.add_argument("--mode", choices=("discover", "recheck", "reality"), default="discover")
     ap.add_argument("--urls", help="file with one URL per line")
     ap.add_argument("--max-pages", type=int, default=14)
     ap.add_argument("--max-chars", type=int, default=14000)
     a = ap.parse_args()
 
     slug = re.sub(r"[^a-z0-9]+", "-", f"{a.state}-{a.county}".lower()).strip("-")
-    out = ROOT / "data" / "evidence" / f"{slug}.json"
+    # One packet per county per mode: a recheck or review pass must not clobber the packet the
+    # discovery run was judged on.
+    suffix = "" if a.mode == "discover" else f"-{a.mode}"
+    out = ROOT / "data" / "evidence" / f"{slug}{suffix}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
 
     if a.urls:
@@ -160,7 +170,12 @@ def main() -> int:
         else:
             print("no TAVILY_API_KEY or BRAVE_API_KEY, and no --urls given", file=sys.stderr)
             return 2
-        qs = DISCOVER_QUERIES if a.mode == "discover" else REALITY_QUERIES
+        if a.mode == "reality":
+            qs = REALITY_QUERIES
+        elif a.mode == "recheck":
+            qs = DISCOVER_QUERIES + RECHECK_QUERIES
+        else:
+            qs = DISCOVER_QUERIES
         urls = []
         for q in qs:
             try:
@@ -191,7 +206,7 @@ def main() -> int:
         print(f"  {len(text):>7} chars  {kind:<8} {u[:90]}")
 
     existing = []
-    if a.mode == "reality":
+    if a.mode in ("reality", "recheck"):
         rows = json.loads((ROOT / "data" / "adventures.json").read_text(encoding="utf-8"))
         existing = [{"name": r["name"], "city": r["city"], "rating": r.get("rating"), "cost": r.get("cost")}
                     for r in rows if r["state"] == a.state and r["county"] == a.county]

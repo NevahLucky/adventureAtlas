@@ -46,7 +46,8 @@ not a crash.
 ## 2. The shape of the pipeline
 
 ```
-cluster/queue.txt          one line per county: mode|state|county|have|floor
+cluster/queue.txt          every county, 3,143 lines: mode|state|county|have|floor
+cluster/queue_reality.txt  the review pass, 1,279 lines, same format
         |
         v
 cluster/atlas_job.sbatch   Slurm array, one task per line
@@ -74,7 +75,7 @@ Three files do the work:
 
 | file | job |
 | --- | --- |
-| `cluster/queue_counties.py` | rank every county: under floor → discover, covered but unreviewed → reality |
+| `cluster/queue_counties.py` | rank every county: already worked → recheck, untouched → discover, plus a separate review-pass queue |
 | `cluster/fetch_evidence.py` | build the packet. Tavily or Brave if a key is set, or a list of URLs |
 | `cluster/atlas_research.py` | one model call, strict validation, write the region or patch file |
 
@@ -109,8 +110,10 @@ ATLAS_MODEL=gemma-4-31b
 EOF
 chmod 600 ~/.atlas.env
 
-# 2. the queue: 3,143 counties, floor-first
+# 2. the queues: all 3,143 counties, plus the review backlog
 python3 cluster/queue_counties.py --write
+#    queue.txt          1,279 recheck + 1,864 discover
+#    queue_reality.txt  1,279 counties carrying 4,385 unreviewed entries
 
 # 3. one county, by hand, before you submit anything
 python3 cluster/fetch_evidence.py --state "South Carolina" --county Fairfield \
@@ -118,8 +121,10 @@ python3 cluster/fetch_evidence.py --state "South Carolina" --county Fairfield \
 python3 cluster/atlas_research.py --packet data/evidence/south-carolina-fairfield.json --dry-run
 python3 cluster/atlas_research.py --packet data/evidence/south-carolina-fairfield.json
 
-# 4. the array: 400 counties, 24 at a time
-sbatch --array=1-400%24 cluster/atlas_job.sbatch
+# 4. the arrays: double check first, then fill the blanks, then the review pass
+sbatch --array=1-200%24 cluster/atlas_job.sbatch                       # recheck (lines 1-1279)
+sbatch --array=1280-3143%24 cluster/atlas_job.sbatch                  # discover (lines 1280-3143)
+ATLAS_QUEUE=cluster/queue_reality.txt sbatch --array=1-100%12 cluster/atlas_job.sbatch
 
 # 5. watch it
 squeue -u "$USER"
@@ -144,6 +149,22 @@ missing fields and warnings without sources. It cannot catch a plausible sentenc
 to be wrong, so read a sample every round, ideally the entries you would actually visit.
 
 ---
+
+## 3b. The double check
+
+Every county already carried by the site, 1,279 of them, is back in the queue as a `recheck`.
+The reason is in the mode's name: clearing a floor only ever recorded that the first pass
+stopped searching. The recheck uses the same packet rules with four extra queries aimed at
+what listicles miss (locals' places, rainy-day options, workshops and classes, music venues),
+passes the 4,387 existing names in as do-not-repeat, and asks the model for what the first pass
+missed. Returning nothing is a valid answer and the prompt says so, so a saturated county costs
+one call and closes clean.
+
+Recheck output goes to `data/regions/<state>-<county>-recheck.json`, so it never overwrites the
+file the first pass was judged on, and `fetch_evidence.py` writes `-recheck` packets so the
+discovery packet stays as it was. Merging is unchanged: existing names are skipped, new names
+land. In the queue, recheck lines come first, biggest county first, because those are the pages
+people are already reading.
 
 ## 4. Sizing, honestly
 

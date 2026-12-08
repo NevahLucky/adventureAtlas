@@ -9,9 +9,10 @@
 #SBATCH --partition=work1
 # #SBATCH --account=YOUR_ALLOCATION
 #
-# One array task = one county. The task index picks a line from cluster/queue.txt:
+# One array task = one county. The task index picks a line from a queue file:
 #
-#   sbatch --array=1-400%24 cluster/atlas_job.sbatch
+#   sbatch --array=1-400%24 cluster/atlas_job.sbatch                       # discovery + recheck
+#   ATLAS_QUEUE=cluster/queue_reality.txt sbatch --array=1-200%12 cluster/atlas_job.sbatch
 #
 # Check the partition name and your account first with:  sinfo -s  and  sacctmgr show assoc user=$USER
 # Nothing here needs a GPU. The model runs on Clemson's own inference service, so the job is
@@ -29,14 +30,17 @@ cd "${SLURM_SUBMIT_DIR:?run this with sbatch from the repo root}"
 
 mkdir -p cluster/logs data/evidence data/regions
 
-LINE=$(sed -n "${SLURM_ARRAY_TASK_ID}p" cluster/queue.txt)
+QUEUE=${ATLAS_QUEUE:-cluster/queue.txt}
+LINE=$(sed -n "${SLURM_ARRAY_TASK_ID}p" "$QUEUE")
 [ -z "$LINE" ] && { echo "no queue line for task ${SLURM_ARRAY_TASK_ID}"; exit 0; }
 
 IFS='|' read -r MODE STATE COUNTY HAVE FLOOR <<< "$LINE"
 SLUG=$(printf '%s-%s' "$STATE" "$COUNTY" | tr '[:upper:] ' '[:lower:]-' | tr -cd 'a-z0-9-')
-PACKET="data/evidence/${SLUG}.json"
 
-echo "task ${SLURM_ARRAY_TASK_ID}: $MODE $COUNTY, $STATE  (${HAVE}/${FLOOR})  node $(hostname)"
+PACKET="data/evidence/${SLUG}.json"
+[ "$MODE" != "discover" ] && PACKET="data/evidence/${SLUG}-${MODE}.json"
+
+echo "task ${SLURM_ARRAY_TASK_ID}: $MODE $COUNTY, $STATE  (${HAVE}/${FLOOR})  queue $QUEUE  node $(hostname)"
 
 # Fetch only if this node can reach the open web. If it cannot, the packet must already exist
 # (built at home and rsynced up). A missing packet is a clean skip, not a crash.
