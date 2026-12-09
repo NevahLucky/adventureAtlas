@@ -291,9 +291,17 @@ def main() -> int:
                     f"nothing new, return an empty list, which is a valid answer, and do not pad.")
         else:
             task = "This is the first pass for this county."
+        # OpenStreetMap's index of named places is a checklist, not evidence: use it to notice a
+        # place the fetched pages happen to describe, never to write facts the packet lacks.
+        cands = packet.get("candidates") or []
+        cand_line = ""
+        if cands:
+            cand_line = (f"\nOpenStreetMap lists {len(cands)} named places inside this county: "
+                         f"{', '.join(cands[:60])}.\nThat list is an index for orientation only. Do not "
+                         f"write an entry from a name alone; the packet has to support every field.\n")
         user = (f"County: {packet['county']}, {packet['state']} (FIPS {packet.get('fips','?')}).\n"
                 f"{task}\n"
-                f"Already in the atlas here, do not repeat: {names}\n\n"
+                f"Already in the atlas here, do not repeat: {names}\n{cand_line}\n"
                 f"{ENTRY_SHAPE}\n\nPacket:\n{corpus}")
         system = SYSTEM
     else:
