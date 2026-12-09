@@ -23,5 +23,21 @@
   "max_tokens": 4000,
   "key_env": "GROQ_API_KEY",
   "note": "30 RPM / 1,000 RPD today, 100 RPD per model from 14 December."
+ },
+ {
+  "name": "zai-glm47flash",
+  "base_url": "https://api.z.ai/api/paas/v4",
+  "model": "glm-4.7-flash",
+  "max_tokens": 4000,
+  "key_env": "ZAI_API_KEY",
+  "note": "Free in all four columns of the official price table, no card. Roughly one request a second, unstated RPM."
+ },
+ {
+  "name": "bf16-deepseek",
+  "base_url": "https://api.bf16.ai/v1",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "max_tokens": 4000,
+  "key_env": "BF16_API_KEY",
+  "note": "$0.20 one-time trial, then $10 minimum top-up which raises the account to 600 RPM. Uncensored open weights."
  }
 ]

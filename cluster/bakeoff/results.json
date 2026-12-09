@@ -4,22 +4,32 @@
   "model": "qwen3.5:9b",
   "counties": [
    {
+    "packet": "north-carolina-avery-recheck",
+    "kept": 0,
+    "gold": 3,
+    "recovered": 0,
+    "novel": 0,
+    "seconds": 88.2,
+    "drops": [],
+    "ok": true
+   },
+   {
     "packet": "south-carolina-fairfield-recheck",
-    "kept": 2,
+    "kept": 7,
     "gold": 5,
-    "recovered": 1,
-    "novel": 1,
-    "seconds": 27.3,
+    "recovered": 2,
+    "novel": 5,
+    "seconds": 66.2,
     "drops": [],
     "ok": true
    }
   ],
-  "kept": 2,
-  "recall_hit": 1,
-  "recall_total": 5,
-  "novel": 1,
+  "kept": 7,
+  "recall_hit": 2,
+  "recall_total": 8,
+  "novel": 5,
   "dropped": 0,
-  "seconds": 27.3,
-  "recall_pct": 20.0
+  "seconds": 154.4,
+  "recall_pct": 25.0
  }
 ]

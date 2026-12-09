@@ -163,6 +163,12 @@ def main() -> int:
         print(f"{'':<22} {'TOTAL':<34} kept {row['kept']:>2}  "
               f"recall {rec:.0f}%  novel {row['novel']}  {row['seconds']:.0f}s\n")
 
+    ran = [r for r in results if r["kept"] or r["recall_total"]]
+    if not ran:
+        # Nothing scored means nothing to compare: keep the last real baseline instead of
+        # overwriting it with a run where every key was simply absent.
+        print("no provider ran, results.json left alone")
+        return 0
     outroot.mkdir(parents=True, exist_ok=True)
     (outroot / "results.json").write_text(json.dumps(results, indent=1), encoding="utf-8")
     print(f"written {outroot / 'results.json'}")
