@@ -12,9 +12,12 @@
   "name": "gemini-flash",
   "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
   "model": "gemini-3.8-flash",
-  "max_tokens": 4000,
+  "max_tokens": 12000,
   "key_env": "GEMINI_API_KEY",
-  "note": "AI Studio free tier, 15 RPM / 1,000 RPD, no card. Confirm the model id in AI Studio, it moves."
+  "note": "AI Studio free tier, no card. The model id gemini-3.8-flash exists in the catalogue; 503s under load are normal and worth a retry.",
+  "extra_body": {
+   "reasoning_effort": "low"
+  }
  },
  {
   "name": "groq-gptoss120b",
@@ -28,9 +31,14 @@
   "name": "zai-glm47flash",
   "base_url": "https://api.z.ai/api/paas/v4",
   "model": "glm-4.7-flash",
-  "max_tokens": 4000,
+  "max_tokens": 6000,
   "key_env": "ZAI_API_KEY",
-  "note": "Free in all four columns of the official price table, no card. Roughly one request a second, unstated RPM."
+  "note": "Free in all four price columns, no card. It is a reasoning model, so thinking is switched off or the JSON never gets written.",
+  "extra_body": {
+   "thinking": {
+    "type": "disabled"
+   }
+  }
  },
  {
   "name": "bf16-deepseek",

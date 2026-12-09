@@ -1,0 +1,90 @@
+[
+ {
+  "name": "Carolina Adventure World",
+  "city": "Winnsboro",
+  "county": "Fairfield",
+  "state": "SC",
+  "cats": [
+   "Off-road",
+   "Sports",
+   "Camping"
+  ],
+  "cost": "$30-$60",
+  "cost_num": 45.0,
+  "dur": "Full day",
+  "dur_h": 8.0,
+  "dates": "Year-round",
+  "start": "8 AM",
+  "company": "Carolina Adventure World",
+  "party": "Families, groups, off-road enthusiasts",
+  "customer": "All ages",
+  "unique": "A 2,600-acre private park offering a variety of off-road trails for side-by-sides, ATVs, and dirt bikes, plus camping and a tavern. It is a comprehensive destination for off-road recreation in the region.",
+  "buzz": "Guests praise the extensive trail system and the variety of terrain available for different skill levels. The park is noted for being a great place for groups and families to spend a day or weekend, with a relaxed atmosphere and plenty of activities. Some visitors mention the park's rules are strictly enforced for safety.",
+  "watch": "The park's 'dirt bike only trails' are currently closed due to active timber logging, though dirt bikes are welcome on other trails. Recovery services for stuck vehicles are available at an hourly rate and may not be available on weekends or same-day. The park is a private property, and admittance is a privilege, not a right.",
+  "cost_note": "Park admission is required and must be purchased separately from rentals. Damage deposits are required for rentals and can take 5 to 7 business days to be released. Recovery services are billed hourly.",
+  "deals": "Annual passes are available for adults ($480) and youth ($324), which include park admission and one off-road vehicle for a full year, plus free entry to special events. Group discounts are available for multiple rental units.",
+  "sources": [
+   "https://carolinaadventureworld.com/ride/passes/",
+   "https://carolinaadventureworld.com/ride/rentals/",
+   "https://carolinaadventureworld.com/rules-regulations/"
+  ],
+  "rating": 85
+ },
+ {
+  "name": "Fairfield County Museum",
+  "city": "Winnsboro",
+  "county": "Fairfield",
+  "state": "SC",
+  "cats": [
+   "History",
+   "Historical"
+  ],
+  "cost": "Free",
+  "cost_num": 0.0,
+  "dur": "Full day",
+  "dur_h": 2.0,
+  "dates": "Year-round",
+  "start": "9 AM",
+  "company": "Fairfield County Museum",
+  "party": "History buffs, families",
+  "customer": "General public",
+  "unique": "The museum is located in the historic Fairfield County Courthouse, a building designed by Robert Mills and dating back to 1823, housing records from the mid-18th century.",
+  "buzz": "Visitors find the museum to be a great resource for learning about the local history of Fairfield County, particularly its role in the Revolutionary War and the Civil War. The building itself is a highlight for many.",
+  "watch": null,
+  "cost_note": null,
+  "deals": null,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Fairfield_County,_South_Carolina"
+  ],
+  "rating": 75
+ },
+ {
+  "name": "Lake Wateree State Park",
+  "city": "Lake Wateree",
+  "county": "Fairfield",
+  "state": "SC",
+  "cats": [
+   "Nature",
+   "Water",
+   "Fishing"
+  ],
+  "cost": "$30-$60",
+  "cost_num": 45.0,
+  "dur": "Full day",
+  "dur_h": 8.0,
+  "dates": "Year-round",
+  "start": "8 AM",
+  "company": "South Carolina Department of Parks, Recreation and Tourism",
+  "party": "Families, anglers, hikers",
+  "customer": "General public",
+  "unique": "A state park located on the shores of Lake Wateree, offering a variety of outdoor activities including fishing, boating, hiking, and camping. The park is a major recreational area in the county.",
+  "buzz": "Guests enjoy the park's peaceful atmosphere and the variety of activities available. The lake is a popular spot for fishing, with anglers catching largemouth bass, crappie, and catfish. The hiking trails are noted for being scenic and well-maintained.",
+  "watch": null,
+  "cost_note": null,
+  "deals": null,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Fairfield_County,_South_Carolina"
+  ],
+  "rating": 80
+ }
+]

@@ -1,5 +1,43 @@
 [
  {
+  "provider": "zai-glm47flash",
+  "model": "glm-4.7-flash",
+  "counties": [
+   {
+    "packet": "north-carolina-avery-recheck",
+    "kept": 4,
+    "gold": 3,
+    "recovered": 1,
+    "novel": 3,
+    "error": "",
+    "seconds": 59.5,
+    "drops": [],
+    "ok": true
+   },
+   {
+    "packet": "south-carolina-fairfield-recheck",
+    "kept": 3,
+    "gold": 5,
+    "recovered": 3,
+    "novel": 0,
+    "error": "",
+    "seconds": 38.6,
+    "drops": [
+     "Winnsboro Historic District: missing company",
+     "Fairfield County Courthouse: missing company"
+    ],
+    "ok": true
+   }
+  ],
+  "kept": 7,
+  "recall_hit": 4,
+  "recall_total": 8,
+  "novel": 3,
+  "dropped": 2,
+  "seconds": 98.1,
+  "recall_pct": 50.0
+ },
+ {
   "provider": "local-qwen9b",
   "model": "qwen3.5:9b",
   "counties": [
@@ -9,27 +47,70 @@
     "gold": 3,
     "recovered": 0,
     "novel": 0,
-    "seconds": 88.2,
-    "drops": [],
+    "error": "",
+    "seconds": 23.0,
+    "drops": [
+     "Banks Creek Barn: missing city, start, company, party, customer",
+     "Wilson Center for Nature Discovery: missing dates, start, company, party, customer",
+     "Avery County Courthouse: missing dates, start, company, party, customer"
+    ],
     "ok": true
    },
    {
     "packet": "south-carolina-fairfield-recheck",
-    "kept": 7,
+    "kept": 1,
     "gold": 5,
-    "recovered": 2,
-    "novel": 5,
-    "seconds": 66.2,
+    "recovered": 1,
+    "novel": 0,
+    "error": "",
+    "seconds": 14.1,
     "drops": [],
     "ok": true
    }
   ],
-  "kept": 7,
-  "recall_hit": 2,
+  "kept": 1,
+  "recall_hit": 1,
   "recall_total": 8,
-  "novel": 5,
-  "dropped": 0,
-  "seconds": 154.4,
-  "recall_pct": 25.0
+  "novel": 0,
+  "dropped": 3,
+  "seconds": 37.1,
+  "recall_pct": 12.5
+ },
+ {
+  "provider": "gemini-flash",
+  "model": "gemini-3.8-flash",
+  "counties": [
+   {
+    "packet": "north-carolina-avery-recheck",
+    "kept": 1,
+    "gold": 3,
+    "recovered": 0,
+    "novel": 1,
+    "error": "",
+    "seconds": 76.5,
+    "drops": [
+     "Banks Creek Barn: missing cost, cost_num"
+    ],
+    "ok": true
+   },
+   {
+    "packet": "south-carolina-fairfield-recheck",
+    "kept": 0,
+    "gold": 5,
+    "recovered": 0,
+    "novel": 0,
+    "error": "",
+    "seconds": 166.4,
+    "drops": [],
+    "ok": true
+   }
+  ],
+  "kept": 1,
+  "recall_hit": 0,
+  "recall_total": 8,
+  "novel": 1,
+  "dropped": 1,
+  "seconds": 242.9,
+  "recall_pct": 0.0
  }
 ]

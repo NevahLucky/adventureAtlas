@@ -107,13 +107,30 @@ a valid, useful answer. Return JSON only: {"patches": [{"name": str, "set": {...
 
 
 def post_json(url: str, payload: dict, key: str, timeout: int = 180) -> dict:
-    req = urllib.request.Request(
-        url.rstrip("/") + "/chat/completions",
-        data=json.dumps(payload).encode(),
-        headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"},
-    )
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read())
+    """POST to an OpenAI-compatible endpoint, retrying the failures that mean "not now".
+
+    A free lane answers 429 or 503 under load often enough that one attempt would look like a bad
+    model rather than a busy afternoon, which is exactly the wrong conclusion to draw in a bakeoff.
+    """
+    last = None
+    for attempt in range(1, 6):
+        req = urllib.request.Request(
+            url.rstrip("/") + "/chat/completions",
+            data=json.dumps(payload).encode(),
+            headers={"Content-Type": "application/json", "Authorization": f"Bearer {key.strip()}"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            body = e.read().decode("utf-8", "replace")[:300]
+            last = f"HTTP {e.code}: {body}"
+            if e.code not in (408, 409, 429, 500, 502, 503, 504) or attempt == 5:
+                raise RuntimeError(last)
+            wait = int(e.headers.get("Retry-After") or 0) or min(60, 10 * 2 ** (attempt - 1))
+            print(f"  {e.code} on attempt {attempt}, waiting {wait}s: {body[:120]}", file=sys.stderr)
+            time.sleep(wait)
+    raise RuntimeError(last or "no attempt made")
 
 
 def post_ollama(base: str, body: dict, timeout: int = 600) -> dict:
@@ -142,6 +159,17 @@ def chat(base: str, key: str, model: str, system: str, user: str, temperature: f
     }
     if max_tokens:
         body["max_tokens"] = max_tokens
+    # ATLAS_EXTRA_BODY carries provider switches that are not part of the OpenAI shape, the most
+    # important being turning off a reasoning model's thinking so the token budget goes to JSON
+    # instead of to an essay that never reaches the answer.
+    extra_body = os.environ.get("ATLAS_EXTRA_BODY", "").strip()
+    if extra_body:
+        try:
+            extra = json.loads(extra_body)
+            if isinstance(extra, dict):
+                body.update(extra)
+        except Exception:
+            print(f"  ATLAS_EXTRA_BODY is not JSON, ignored: {extra_body[:60]}", file=sys.stderr)
     if num_ctx:
         body["options"] = {"num_ctx": num_ctx}
     if local:

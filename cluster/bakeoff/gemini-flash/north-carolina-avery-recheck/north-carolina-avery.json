@@ -1,0 +1,31 @@
+[
+ {
+  "name": "Elk River Falls",
+  "city": "Elk Park",
+  "county": "Avery",
+  "state": "North Carolina",
+  "cats": [
+   "Nature",
+   "Physical",
+   "Water"
+  ],
+  "cost": "Free",
+  "cost_num": 0.0,
+  "dur": "1-2 hours",
+  "dur_h": 1.5,
+  "dates": "Year-round",
+  "start": "Daylight hours",
+  "company": "U.S. Forest Service",
+  "party": "Anyone",
+  "customer": "Hikers and waterfall seekers",
+  "unique": "Plunging out of dense forest near the Tennessee state line, the falls crash down into an open mountain basin with an unusually broad, exposed skyline directly over the crest. It is one of the most accessible major cascades in the northern Pisgah National Forest.",
+  "buzz": "Hikers appreciate the short, approximately one-mile trek that takes roughly 30 minutes to reach the falls. The open rock areas surrounding the water make it a favorite local destination for sunbathing and picnicking.",
+  "watch": null,
+  "cost_note": null,
+  "deals": null,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pisgah_National_Forest"
+  ],
+  "rating": 78
+ }
+]

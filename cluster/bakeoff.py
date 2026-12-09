@@ -68,6 +68,10 @@ def atlas_entries() -> dict[tuple[str, str], list[str]]:
 
 def run_provider(p: dict, packet: Path, outdir: Path) -> dict:
     outdir.mkdir(parents=True, exist_ok=True)
+    # An empty output directory per run, otherwise a failed call still scores the entries a
+    # previous run left behind and reports a recall that this run never earned.
+    for old in outdir.glob("*.json"):
+        old.unlink()
     cmd = [sys.executable, str(WORKER), "--packet", str(packet), "--mode", "discover",
            "--out", str(outdir), "--base-url", p["base_url"], "--model", p["model"]]
     if p.get("num_ctx"):
@@ -77,6 +81,8 @@ def run_provider(p: dict, packet: Path, outdir: Path) -> dict:
     env = dict(os.environ)
     if p.get("extra_rules"):
         env["ATLAS_EXTRA_RULES"] = p["extra_rules"]
+    if p.get("extra_body"):
+        env["ATLAS_EXTRA_BODY"] = json.dumps(p["extra_body"])
     t0 = time.time()
     r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, env=env)
     elapsed = time.time() - t0
@@ -146,7 +152,7 @@ def main() -> int:
             novel = [n for n in res["names"] if not any(match(g, n) for g in gold)]
             row["counties"].append({"packet": pkt_path.stem, "kept": res["kept"],
                                     "gold": len(gold), "recovered": len(hit),
-                                    "novel": len(novel), "seconds": res["seconds"],
+                                    "novel": len(novel), "error": res["err"], "seconds": res["seconds"],
                                     "drops": res["drops"][:5], "ok": res["ok"]})
             row["kept"] += res["kept"]
             row["recall_hit"] += len(hit)
@@ -156,7 +162,7 @@ def main() -> int:
             row["seconds"] += res["seconds"]
             print(f"{p['name']:<22} {pkt_path.stem:<34} kept {res['kept']:>2}  "
                   f"recovered {len(hit)}/{len(gold)}  novel {len(novel)}  {res['seconds']:>5.0f}s"
-                  + ("" if res["ok"] else "  FAILED"))
+                  + ("" if res["ok"] else f"  FAILED {res['err'].strip()[:110]}"))
         rec = (row["recall_hit"] / row["recall_total"] * 100) if row["recall_total"] else 0
         row["recall_pct"] = round(rec, 1)
         results.append(row)
@@ -170,7 +176,20 @@ def main() -> int:
         print("no provider ran, results.json left alone")
         return 0
     outroot.mkdir(parents=True, exist_ok=True)
-    (outroot / "results.json").write_text(json.dumps(results, indent=1), encoding="utf-8")
+    # Merge by provider so scoring one lane does not erase the others; a bakeoff is only useful as
+    # a table, and rerunning a single provider should replace only that provider's row.
+    prev = {}
+    rp = outroot / "results.json"
+    if rp.exists():
+        try:
+            for row in json.loads(rp.read_text(encoding="utf-8")):
+                prev[row.get("provider")] = row
+        except Exception:
+            prev = {}
+    for row in results:
+        prev[row["provider"]] = row
+    merged = sorted(prev.values(), key=lambda r: -r.get("recall_pct", 0))
+    rp.write_text(json.dumps(merged, indent=1), encoding="utf-8")
     print(f"written {outroot / 'results.json'}")
     return 0
 

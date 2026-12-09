@@ -1,0 +1,119 @@
+[
+ {
+  "name": "Banks Creek Barn",
+  "city": "Linville Falls",
+  "county": "Avery",
+  "state": "North Carolina",
+  "cats": [
+   "Camping",
+   "Community",
+   "Food",
+   "Nature",
+   "Sports"
+  ],
+  "cost": "$",
+  "cost_num": 25.0,
+  "dur": "Full day",
+  "dur_h": 6.0,
+  "dates": "April 11 - November",
+  "start": "11am",
+  "company": "Banks Creek Barn, LLC",
+  "party": "Families",
+  "customer": "Everyone",
+  "unique": "A 70-acre resort in the heart of Linville Falls, combining a brewery, trout ponds, and a large playground. It is positioned as a family destination with multiple attractions on-site.",
+  "buzz": "Reviewers describe it as a 'great place' for families, highlighting the trout ponds and the variety of activities available. The venue is noted for its spacious grounds and the presence of a playground.",
+  "watch": null,
+  "cost_note": null,
+  "deals": null,
+  "sources": [
+   "https://bankscreekbarn.com"
+  ],
+  "rating": 80
+ },
+ {
+  "name": "Grandfather Mountain Nature Park & Swinging Bridge",
+  "city": "Linville",
+  "county": "Avery",
+  "state": "North Carolina",
+  "cats": [
+   "Nature",
+   "Physical",
+   "Sports"
+  ],
+  "cost": "$$$",
+  "cost_num": 45.0,
+  "dur": "Full day",
+  "dur_h": 5.0,
+  "dates": "Year-round",
+  "start": "9am",
+  "company": "Grandfather Mountain Stewardship Foundation",
+  "party": "All ages",
+  "customer": "Visitors",
+  "unique": "A private nature park featuring a mile-high swinging bridge, diverse ecosystems, and resident wildlife. It is a premier destination for high-altitude views and educational programs.",
+  "buzz": "Visitors praise the 'stunning views' and the 'thrilling' experience of the swinging bridge. The park is noted for its well-maintained trails and the opportunity to see animals up close.",
+  "watch": "The website advises purchasing advance tickets online and notes that Hodges Theater in the Wilson Center is closed for projector repairs.",
+  "cost_note": "Admission is included in the entrance ticket. The Wilson Center for Nature Discovery is adjacent to the Wildlife Habitats and is included in admission.",
+  "deals": null,
+  "sources": [
+   "https://grandfather.com"
+  ],
+  "rating": 95
+ },
+ {
+  "name": "Wilson Center for Nature Discovery",
+  "city": "Linville",
+  "county": "Avery",
+  "state": "North Carolina",
+  "cats": [
+   "Nature",
+   "Science"
+  ],
+  "cost": "$$$",
+  "cost_num": 45.0,
+  "dur": "Half day",
+  "dur_h": 3.0,
+  "dates": "Year-round",
+  "start": "9am",
+  "company": "Grandfather Mountain Stewardship Foundation",
+  "party": "Families",
+  "customer": "Visitors",
+  "unique": "An interactive nature museum located halfway up Grandfather Mountain, featuring state-of-the-art exhibits on the mountain's flora, fauna, and geology.",
+  "buzz": "The center is described as 'thoughtfully designed' with 'moveable walls and large banks of windows' to bring the outdoors inside. It is noted for its interactive exhibits and educational programs.",
+  "watch": "The website notes that Hodges Theater is currently closed for projector repairs.",
+  "cost_note": "Admission is included in the entrance ticket to Grandfather Mountain Nature Park & Swinging Bridge.",
+  "deals": null,
+  "sources": [
+   "https://grandfather.com/wilson-center/"
+  ],
+  "rating": 85
+ },
+ {
+  "name": "Pisgah National Forest",
+  "city": "Avery",
+  "county": "Avery",
+  "state": "North Carolina",
+  "cats": [
+   "Nature",
+   "Off-road",
+   "Physical"
+  ],
+  "cost": "$",
+  "cost_num": 0.0,
+  "dur": "Full day",
+  "dur_h": 8.0,
+  "dates": "Year-round",
+  "start": "Dawn",
+  "company": "U.S. Forest Service",
+  "party": "All ages",
+  "customer": "Recreationists",
+  "unique": "A vast national forest covering parts of 12 counties, including Avery, offering extensive hiking, mountain biking, and fishing opportunities in the Appalachian Mountains.",
+  "buzz": "The forest is a popular destination for hiking, backpacking, and mountain biking. It is noted for its diverse terrain, including old-growth forests and waterfalls.",
+  "watch": null,
+  "cost_note": "No entry fee is required for general recreation within the national forest. Some specific trails or areas may have associated fees or permits.",
+  "deals": null,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pisgah_National_Forest"
+  ],
+  "rating": 90
+ }
+]

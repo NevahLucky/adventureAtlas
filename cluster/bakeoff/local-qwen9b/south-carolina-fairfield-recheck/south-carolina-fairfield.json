@@ -2,197 +2,32 @@
  {
   "name": "Carolina Adventure World",
   "city": "Winnsboro",
-  "county": "Fairfield",
+  "county": "Fairfield County",
   "state": "South Carolina",
   "cats": [
+   "Air",
+   "Cycling",
    "Off-road",
-   "Nature",
-   "Community"
+   "Sports"
   ],
-  "cost": "$75-$100",
-  "cost_num": 87.5,
+  "cost": "$30-$749",
+  "cost_num": 165.0,
   "dur": "Full day",
   "dur_h": 8.0,
-  "dates": "Daily",
-  "start": "8 AM",
+  "dates": "Daily (check-in before 2 PM for rental)",
+  "start": "Winnsboro",
   "company": "Carolina Adventure World",
-  "party": "Individual or Group",
-  "customer": "Riders of all skill levels",
-  "unique": "A 2,600-acre private forest sanctuary where riders can choose from dirt bikes, ATVs, and side-by-sides without the crowds found at public parks. The park operates a dedicated recovery team to pull stuck vehicles out of mud or creek crossings for a fee.",
-  "buzz": "Reviewers highlight the 'lil' mud on tires' as part of the experience but note the trail system is vast enough to keep fresh routes open. Some guests find the mandatory helmet and safety gear purchase slightly inconvenient if not bought in advance, adding $15 to the day's total cost.",
-  "watch": null,
-  "cost_note": "Park passes ($30 for ages 16+) and rentals (Side-by-Side from $550/day) are purchased separately. A damage deposit of $500 per dirt bike or $1,500 per larger vehicle is held on a credit card for up to 5-7 business days after return.",
-  "deals": "Annual passes ($480/adult) cover unlimited riding plus one off-road vehicle for a year, breaking even at roughly five separate day-use visits or two multi-day rentals.",
+  "party": "Dirt bikes, ATVs, Side-by-sides",
+  "customer": "Adults seeking adrenaline; families with careful supervision of teens on appropriate gear",
+  "unique": "A 2,600-acre private haven for off-road enthusiasts in South Carolina's upcountry, featuring distinct dirt-bike-only zones and a robust system for stuck-vehicle recovery that keeps the adventure rolling even after getting bogged down.",
+  "buzz": "Reviewers love the freedom of riding on extensive trails but report a specific operational friction: rental damage deposits hold between 5 to 7 business days per credit card policy, requiring presence at return for release. Trail closures shift due to logging activity on dirt-bike-only paths.",
+  "watch": "Rental returns require immediate presence with the specific credit card used for deposit; holds last a week if no damage is found. Dirt bike only trails are intermittently closed for timber logging. Late rental pickups after 2 PM forfeit the reservation and incur $150/hour fees.",
+  "cost_note": "Park passes sold separately from rentals (e.g., $30 adult pass). Rentals include helmet/GPS but not fuel top-ups beyond initial full tank or specific gear like boots/protectors ($30/day combined).",
+  "deals": "Annual Pass: Adult $480 covers unlimited riding + one vehicle per year. Break-even calculated as roughly 16 single-day adult passes ($30) plus vehicle rental equivalents to match annual fee.",
   "sources": [
    "https://carolinaadventureworld.com/ride/passes/",
    "https://carolinaadventureworld.com/ride/rentals/"
   ],
   "rating": 85
- },
- {
-  "name": "Old Brick Church",
-  "city": "Winnsboro",
-  "county": "Fairfield",
-  "state": "South Carolina",
-  "cats": [
-   "History",
-   "Architecture"
-  ],
-  "cost": "$0",
-  "cost_num": 0.0,
-  "dur": "Any time",
-  "dur_h": 1.5,
-  "dates": "Open to public hours (typically dawn to dusk)",
-  "start": "Varies",
-  "company": "Historic Association of Fairfield County",
-  "party": "Solo or Groups",
-  "customer": "History enthusiasts and tourists",
-  "unique": "Built in 1788, this structure holds the distinction of being where the Associate Reformed Presbyterian Synod of the Carolinas was organized in 1803. A historical note penciled into the wall documents a soldier's regret that floorboards were removed during the Civil War to build a bridge for Sherman's troops.",
-  "buzz": "Visitors are struck by the longevity of the building compared to many modern structures, noting it has stood over 200 years. The location offers a quiet glimpse into early settlement history without the crowds typical of larger historic sites.",
-  "watch": null,
-  "cost_note": null,
-  "deals": null,
-  "sources": [
-   "https://en.wikipedia.org/wiki/Fairfield_County,_South_Carolina"
-  ],
-  "rating": 75
- },
- {
-  "name": "Town Clock",
-  "city": "Winnsboro",
-  "county": "Fairfield",
-  "state": "South Carolina",
-  "cats": [
-   "Architecture"
-  ],
-  "cost": "$0",
-  "cost_num": 0.0,
-  "dur": "Any time",
-  "dur_h": 0.5,
-  "dates": "Always open",
-  "start": "Varies",
-  "company": "Historic Winnsboro",
-  "party": "Walk-by tourists",
-  "customer": "Pedestrians and drivers",
-  "unique": "Modeled after Independence Hall in Philadelphia, this market house was designed with a 30-foot width to allow wagon passage on either side. Added in 1837, the clock towers over the site of an original duck pond near the County Courthouse.",
-  "buzz": "The building serves as a quiet landmark for the county seat, offering a specific architectural narrative distinct from generic municipal buildings. Its design reflects the early town's planning priorities regarding trade and transport.",
-  "watch": null,
-  "cost_note": null,
-  "deals": null,
-  "sources": [
-   "https://en.wikipedia.org/wiki/Fairfield_County,_South_Carolina"
-  ],
-  "rating": 72
- },
- {
-  "name": "Lake Monticello Park",
-  "city": "Monticello",
-  "county": "Fairfield",
-  "state": "South Carolina",
-  "cats": [
-   "Water",
-   "Camping"
-  ],
-  "cost": "$35-$70",
-  "cost_num": 52.5,
-  "dur": "Full day to Weekend",
-  "dur_h": 8.0,
-  "dates": "Daily",
-  "start": "Check-in 3 PM",
-  "company": "Fairfield County Park Department",
-  "party": "Families and Campers",
-  "customer": "Lake visitors",
-  "unique": "A managed lake offering swimming, fishing, and camping with a dedicated campground. The park serves as a local recreation hub where guests can stay overnight or enjoy day trips to the water.",
-  "buzz": "Camping guests note the check-in window of 3 PM to 6 PM requires planning for evening arrivals. Day visitors enjoy swimming and lake access but find the campground amenities limited compared to state parks.",
-  "watch": null,
-  "cost_note": null,
-  "deals": null,
-  "sources": [
-   "https://en.wikipedia.org/wiki/Fairfield_County,_South_Carolina"
-  ],
-  "rating": 70
- },
- {
-  "name": "Lake Wateree State Park",
-  "city": "Monticello",
-  "county": "Fairfield",
-  "state": "South Carolina",
-  "cats": [
-   "Water",
-   "Camping",
-   "Off-road"
-  ],
-  "cost": "$30-$80",
-  "cost_num": 55.0,
-  "dur": "Full day to Weekend",
-  "dur_h": 8.0,
-  "dates": "Daily",
-  "start": "Check-in required",
-  "company": "SC DNR",
-  "party": "Families and Anglers",
-  "customer": "State park visitors",
-  "unique": "Features the Enoree Ranger District connection within the Sumter National Forest, providing access to water activities and forest hiking. The park is a designated attraction for deer and wild turkey hunting in the region.",
-  "buzz": "Reviewers appreciate the state park status ensuring well-maintained facilities compared to smaller county parks. The proximity to the forest provides a mix of shoreline recreation and wooded trails.",
-  "watch": null,
-  "cost_note": null,
-  "deals": null,
-  "sources": [
-   "https://en.wikipedia.org/wiki/Fairfield_County,_South_Carolina"
-  ],
-  "rating": 75
- },
- {
-  "name": "Monticello Recreational Lake",
-  "city": "Monticello",
-  "county": "Fairfield",
-  "state": "South Carolina",
-  "cats": [
-   "Water"
-  ],
-  "cost": "$0-$25",
-  "cost_num": 12.5,
-  "dur": "Day trip",
-  "dur_h": 4.0,
-  "dates": "Daily",
-  "start": "Varies",
-  "company": "Fairfield County Public Works",
-  "party": "Boaters and Swimmers",
-  "customer": "Lake users",
-  "unique": "A smaller lake offering a quieter alternative to the larger state parks for swimming and casual water play. It serves as a local resource without the extensive infrastructure of major recreation areas.",
-  "buzz": "Visitors report it as a functional spot for cooling off in summer. The lack of large commercial facilities means a more low-key experience, suitable for those wanting to avoid crowds.",
-  "watch": null,
-  "cost_note": null,
-  "deals": null,
-  "sources": [
-   "https://en.wikipedia.org/wiki/Fairfield_County,_South_Carolina"
-  ],
-  "rating": 72
- },
- {
-  "name": "Big Cedar Creek Trail",
-  "city": "Rural Fairfield",
-  "county": "Fairfield",
-  "state": "South Carolina",
-  "cats": [
-   "Nature"
-  ],
-  "cost": "$0",
-  "cost_num": 0.0,
-  "dur": "Short walk",
-  "dur_h": 1.0,
-  "dates": "Always open",
-  "start": "Varies",
-  "company": "Fairfield County Natural Resources",
-  "party": "Hikers and Birders",
-  "customer": "Nature observers",
-  "unique": "One of the major water bodies listed for the county, offering access to riparian zones. It contributes to the local ecology supporting deer and turkey populations mentioned in regional guides.",
-  "buzz": "Locals use these creek systems as natural corridors through the landscape. The lack of commercialization means visitors see the raw state of the environment rather than a manicured tourist attraction.",
-  "watch": null,
-  "cost_note": null,
-  "deals": null,
-  "sources": [
-   "https://en.wikipedia.org/wiki/Fairfield_County,_South_Carolina"
-  ],
-  "rating": 74
  }
 ]
