@@ -1,0 +1,25 @@
+[
+ {
+  "provider": "local-qwen9b",
+  "model": "qwen3.5:9b",
+  "counties": [
+   {
+    "packet": "south-carolina-fairfield-recheck",
+    "kept": 2,
+    "gold": 5,
+    "recovered": 1,
+    "novel": 1,
+    "seconds": 27.3,
+    "drops": [],
+    "ok": true
+   }
+  ],
+  "kept": 2,
+  "recall_hit": 1,
+  "recall_total": 5,
+  "novel": 1,
+  "dropped": 0,
+  "seconds": 27.3,
+  "recall_pct": 20.0
+ }
+]

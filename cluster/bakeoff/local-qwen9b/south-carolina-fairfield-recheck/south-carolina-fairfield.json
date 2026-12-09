@@ -1,0 +1,58 @@
+[
+ {
+  "name": "Carolina Adventure World",
+  "city": "Winnsboro",
+  "county": "Fairfield",
+  "state": "South Carolina",
+  "cats": [
+   "Air",
+   "Camping",
+   "Off-road"
+  ],
+  "cost": "$30-$60",
+  "cost_num": 45.0,
+  "dur": "Full day",
+  "dur_h": 8.0,
+  "dates": "Daily; check weather for closures",
+  "start": "8 AM",
+  "company": "Carolina Adventure World",
+  "party": "2-person team ideal; larger groups require coordination",
+  "customer": "Riders appreciate the variety of trails but find trail closures due to logging zones frustrating. Staff is helpful with recovery, but you must be present for deposit release.",
+  "unique": "A 2,600-acre private park offering dirt bikes and side-by-sides on a network where only 'dirt bike only' trails are closed during active logging; all other trails remain open. It combines off-roading with camping options under one roof without the need to drive to a separate forest.",
+  "buzz": "Reviews highlight the fun of riding side-by-sides and ATVs, though some mention waiting for recovery services if getting stuck in mud. Riders note that deposits on credit cards are held for 5 to 7 days after return.",
+  "watch": "Trail closures occur frequently due to active timber logging zones; dirt bikes are restricted to certain trails while others remain open. Recovery service may not be available same-day during weekends and shifts to Monday if needed, which could delay retrieval of stuck vehicles.",
+  "cost_note": "Park pass must be purchased separately from rentals. Rental deposits ($500 for dirt bikes, $1,500 for ATVs/SxS) are held on credit cards until vehicle inspection and cleaning is complete; release takes 5-7 business days depending on the card company.",
+  "deals": null,
+  "sources": [
+   "https://carolinaadventureworld.com/ride/passes/"
+  ],
+  "rating": 82
+ },
+ {
+  "name": "Sumter National Forest (Enoree Ranger District)",
+  "city": "Ridgeway",
+  "county": "Fairfield",
+  "state": "South Carolina",
+  "cats": [
+   "Nature"
+  ],
+  "cost": "$0",
+  "cost_num": 0.0,
+  "dur": "Day hike",
+  "dur_h": 4.0,
+  "dates": "Daily; open dawn to dusk",
+  "start": "Varies by trailhead",
+  "company": "U.S. Forest Service",
+  "party": "Solo or group hiking/fishing",
+  "customer": "Hikers enjoy the forest's natural beauty and deer/wild turkey sightings. The area offers diverse trails but can be remote with limited signage.",
+  "unique": "Access to a national forest district within Fairfield County provides traditional backcountry experiences including fishing in streams, wildlife viewing, and trail networks not available at commercial parks.",
+  "buzz": "Visitors report peaceful walks through pine-hickory forests and opportunities to spot white-tailed deer and turkeys. Some trails require careful navigation as they lack frequent maintenance or signage typical of state parks.",
+  "watch": null,
+  "cost_note": null,
+  "deals": null,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Fairfield_County,_South_Carolina"
+  ],
+  "rating": 78
+ }
+]

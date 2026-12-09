@@ -1,0 +1,27 @@
+[
+ {
+  "name": "local-qwen9b",
+  "base_url": "http://127.0.0.1:11434/v1",
+  "model": "qwen3.5:9b",
+  "num_ctx": 16384,
+  "max_tokens": 3000,
+  "key_env": null,
+  "note": "Laptop 4060, 8 GB. Free and unlimited. The bar every cloud model has to beat."
+ },
+ {
+  "name": "gemini-flash",
+  "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+  "model": "gemini-3.8-flash",
+  "max_tokens": 4000,
+  "key_env": "GEMINI_API_KEY",
+  "note": "AI Studio free tier, 15 RPM / 1,000 RPD, no card. Confirm the model id in AI Studio, it moves."
+ },
+ {
+  "name": "groq-gptoss120b",
+  "base_url": "https://api.groq.com/openai/v1",
+  "model": "openai/gpt-oss-120b",
+  "max_tokens": 4000,
+  "key_env": "GROQ_API_KEY",
+  "note": "30 RPM / 1,000 RPD today, 100 RPD per model from 14 December."
+ }
+]
